@@ -1,0 +1,38 @@
+function saveContact(){
+ db.collection("site").doc("contact").set({
+  phone:p.value,
+  email:e.value
+ });
+ alert("Contact saved");
+}
+
+/* SAVE UPI + QR */
+function saveUPI(){
+ const file=qrFile.files[0];
+ if(file){
+  const ref=storage.ref("qr.png");
+  ref.put(file).then(()=>{
+   ref.getDownloadURL().then(url=>{
+    db.collection("site").doc("upi").set({
+     upi:upi.value,
+     qr:url
+    });
+   });
+  });
+ }
+}
+
+/* GALLERY UPLOAD */
+function uploadGallery(){
+ const file=galleryFile.files[0];
+ const ref=storage.ref("gallery/"+Date.now()+file.name);
+ ref.put(file).then(()=>{
+  ref.getDownloadURL().then(url=>{
+   db.collection("gallery").add({url});
+  });
+ });
+}
+</script>
+
+</body>
+</html>
